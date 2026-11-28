@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Profile | Radhitya Javas</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #090A0F;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 30px 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #292d3b;
+        }
+
+        nav h2 {
+            font-size: 28px;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+
+        nav h2 span {
+            color: #FFB800;
+        }
+
+        nav p {
+            color: #FFB800;
+            letter-spacing: 3px;
+            font-size: 12px;
+        }
+
+        .profile-card {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            background: #12151E;
+            border: 1px solid #292d3b;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+        }
+
+        /* FOTO PROFIL */
+        .profile-photo {
+            width: 300px;
+            height: 410px;
+            flex-shrink: 0;
+            border-radius: 25px;
+            overflow: hidden;
+            border: 3px solid #FFB800;
+            box-shadow: 0 0 25px rgba(255,184,0,0.3);
+            background: #1a1e29; /* Warna cadangan jika gambar gagal dimuat */
+        }
+
+        .profile-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .welcome {
+            color: #FF8A00;
+            font-size: 13px;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .profile-info h1 {
+            font-size: 38px;
+            margin-bottom: 8px;
+        }
+
+        .profile-info h3 {
+            color: #FFB800;
+            margin-bottom: 18px;
+            font-weight: normal;
+        }
+
+        .description {
+            color: #b8bdca;
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+
+        /* GRID 2 KOLOM UNTUK BIODATA & SKILLS */
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .biodata h2,
+        .skills h2,
+        .social-media h2 {
+            color: #FFB800;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .biodata p {
+            color: #c5c8d0;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .biodata strong {
+            color: #ffffff;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skills span {
+            display: inline-block;
+            background: #202534;
+            color: #FFB800;
+            border: 1px solid #343b4c;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .social-media {
+            margin-top: 25px;
+        }
+
+        .social-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .social-media a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .instagram {
+            background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
+            color: white;
+        }
+
+        .tiktok {
+            background: #202534;
+            color: white;
+            border: 1px solid #FFB800;
+        }
+
+        .social-media a:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 5px 20px rgba(255,184,0,0.2);
+        }
+
+        footer {
+            text-align: center;
+            color: #777d8c;
+            margin-top: 35px;
+            padding: 20px;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE UNTUK HP */
+        @media (max-width: 850px) {
+            .profile-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px 20px;
+                gap: 30px;
+            }
+
+            .profile-photo {
+                width: 240px;
+                height: 310px;
+            }
+
+            .profile-info h1 {
+                font-size: 28px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-list,
+            .social-buttons {
+                justify-content: center;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- NAVBAR -->
+        <nav>
+            <h2>RADHTYA<span>.</span></h2>
+            <p>PERSONAL WEBSITE</p>
+        </nav>
+
+        <!-- PROFILE -->
+        <main class="profile-card">
+
+            <!-- FOTO PROFIL -->
+            <div class="profile-photo">
+                <!-- Pastikan file gambar bernama foto.jpg dan berada di folder yang sama -->
+                <img src="foto.jpg" alt="Foto profil Radhitya Javas Permana">
+            </div>
+
+            <!-- INFORMASI PROFIL -->
+            <div class="profile-info">
+
+                <p class="welcome">WELCOME TO MY WEBSITE</p>
+
+                <h1>Radhitya Javas Permana</h1>
+
+                <h3>Student | Technology Enthusiast</h3>
+
+                <p class="description">
+                    Halo! Saya Radhitya Javas Permana.
+                    Saya adalah seorang pelajar yang memiliki
+                    ketertarikan pada teknologi, jaringan komputer,
+                    dan dunia digital.
+                </p>
+
+                <div class="details-grid">
+                    <!-- BIODATA -->
+                    <div class="biodata">
+                        <h2>About Me</h2>
+                        <p><strong>Nama:</strong> Radhitya Javas Permana</p>
+                        <p><strong>Tempat Lahir:</strong> Tangerang</p>
+                        <p><strong>Tanggal Lahir:</strong> 26 Desember 2010</p>
+                        <p><strong>Hobi:</strong> Bermain Game</p>
+                        <p><strong>Keahlian:</strong> Membuat Kabel UTP</p>
+                    </div>
+
+                    <!-- SKILLS & SOCIAL MEDIA -->
+                    <div class="right-column">
+                        <div class="skills">
+                            <h2>My Skills</h2>
+                            <div class="skills-list">
+                                <span>Networking</span>
+                                <span>Kabel UTP</span>
+                                <span>Technology</span>
+                                <span>Gaming</span>
+                            </div>
+                        </div>
+
+                        <div class="social-media">
+                            <h2>Find Me On</h2>
+                            <div class="social-buttons">
+                                <a href="https://www.instagram.com/rdht_03/"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="instagram">
+                                    <i class="fa-brands fa-instagram"></i>
+                                    Instagram ↗
+                                </a>
+
+                                <a href="https://www.tiktok.com/@rdhtya.jvs"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="tiktok">
+                                    <i class="fa-brands fa-tiktok"></i>
+                                    TikTok ↗
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer>
+            © 2026 Radhitya Javas Permana. All Rights Reserved.
+        </footer>
+
+    </div>
+
+</body>
+</html>
