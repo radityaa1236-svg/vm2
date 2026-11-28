@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FREE FIRE // BATTLE IN STYLE - Portal Resmi Esports & Arsenal</title>
+    
+    <!-- Google Fonts: Rajdhani (Futuristik/Esports) & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome untuk Ikon Gaming & Esports -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Konfigurasi Tailwind Kustom -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Rajdhani', 'sans-serif'],
+                    },
+                    colors: {
+                        ff: {
+                            dark: '#090A0F',
+                            card: '#12151E',
+                            border: '#1F2433',
+                            gold: '#FFB800',
+                            orange: '#FF5500',
+                            amber: '#FF8A00',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-ff-dark text-gray-100 font-sans antialiased selection:bg-ff-orange selection:text-white overflow-x-hidden">
+
+    <!-- Efek Latar Belakang Cyber Grid & Glow -->
+    <div class="fixed inset-0 pointer-events-none z-0 opacity-20" 
+         style="background-image: radial-gradient(#FF8A00 1px, transparent 1px); background-size: 36px 36px;">
+    </div>
+    <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-ff-orange/10 blur-[140px] rounded-full pointer-events-none z-0"></div>
+
+    <!-- ==========================================
+         1. NAVBAR FUTURISTIK
+    =========================================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-ff-dark/85 backdrop-blur-md border-b border-ff-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo Brand -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ff-gold to-ff-orange flex items-center justify-center shadow-lg shadow-ff-orange/30 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-fire-flame-curved text-ff-dark text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-2xl tracking-wider text-white">FREE <span class="text-transparent bg-clip-text bg-gradient-to-r from-ff-gold to-ff-orange">FIRE</span></span>
+                        <span class="block text-[10px] font-display tracking-[0.25em] text-gray-400 -mt-1">BATTLE IN STYLE</span>
+                    </div>
+                </a>
+
+                <!-- Menu Navigasi Desktop -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#beranda" class="font-display font-bold text-lg tracking-wide text-gray-300 hover:text-ff-gold transition-colors">BERANDA</a>
+                    <a href="#karakter" class="font-display font-bold text-lg tracking-wide text-gray-300 hover:text-ff-gold transition-colors">KARAKTER</a>
+                    <a href="#senjata" class="font-display font-bold text-lg tracking-wide text-gray-300 hover:text-ff-gold transition-colors">SENJATA</a>
+                    <a href="#mode-game" class="font-display font-bold text-lg tracking-wide text-gray-300 hover:text-ff-gold transition-colors">MODE GAME</a>
+                    <a href="#topup" class="px-5 py-2.5 rounded-xl font-display font-bold text-lg tracking-wider bg-gradient-to-r from-ff-gold to-ff-orange text-ff-dark hover:brightness-110 transition-all shadow-lg shadow-ff-orange/25 flex items-center gap-2">
+                        <i class="fa-solid fa-gem"></i> TOP UP
+                    </a>
+                </nav>
+
+                <!-- Tombol Hamburger Mobile -->
+                <button id="mobileMenuBtn" class="md:hidden p-3 rounded-xl bg-ff-card border border-ff-border text-gray-200 hover:text-ff-gold focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobileMenu" class="hidden md:hidden bg-ff-card border-b border-ff-border px-4 pt-2 pb-6 space-y-2">
+            <a href="#beranda" class="mobile-link block px-4 py-3 rounded-xl font-display font-bold text-lg text-gray-200 hover:bg-ff-dark hover:text-ff-gold">BERANDA</a>
+            <a href="#karakter" class="mobile-link block px-4 py-3 rounded-xl font-display font-bold text-lg text-gray-200 hover:bg-ff-dark hover:text-ff-gold">KARAKTER</a>
+            <a href="#senjata" class="mobile-link block px-4 py-3 rounded-xl font-display font-bold text-lg text-gray-200 hover:bg-ff-dark hover:text-ff-gold">SENJATA</a>
+            <a href="#mode-game" class="mobile-link block px-4 py-3 rounded-xl font-display font-bold text-lg text-gray-200 hover:bg-ff-dark hover:text-ff-gold">MODE GAME</a>
+            <a href="#topup" class="mobile-link block px-4 py-3 rounded-xl font-display font-bold text-lg bg-gradient-to-r from-ff-gold to-ff-orange text-ff-dark text-center mt-3">
+                <i class="fa-solid fa-gem mr-2"></i> TOP UP DIAMOND
+            </a>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         2. HERO SECTION
+    =========================================== -->
+    <section id="beranda" class="relative pt-32 pb-20 lg:pt-44 lg:pb-32 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Konten Teks Hero -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-ff-card border border-ff-gold/30 text-ff-gold font-display font-bold text-sm tracking-widest uppercase mb-6">
+                        <span class="w-2 h-2 rounded-full bg-ff-orange animate-ping"></span>
+                        SEASON BARU TELAH TIBA // BOOYAH!
+                    </div>
+                    
+                    <h1 class="font-display font-extrabold text-5xl sm:text-6xl lg:text-7xl leading-[1.05] tracking-tight text-white mb-6">
+                        JADILAH LEGENDA DI <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-ff-gold via-ff-amber to-ff-orange">
+                            ZONA PERTEMPURAN
+                        </span>
+                    </h1>
+                    
+                    <p class="text-gray-400 text-lg sm:text-xl max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        Terjun payung ke pulau terpencil bersama 49 pemain lainnya. Kumpulkan senjata terbaik, kuasai skill karakter unik, dan bertahanlah hingga akhir untuk meraih gelar <strong class="text-white">BOOYAH!</strong>
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <button id="playNowBtn" class="w-full sm:w-auto px-8 py-4 rounded-2xl font-display font-extrabold text-xl tracking-wider bg-gradient-to-r from-ff-gold to-ff-orange text-ff-dark shadow-xl shadow-ff-orange/30 hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-crosshairs"></i> MAIN SEKARANG
+                        </button>
+                        <a href="#karakter" class="w-full sm:w-auto px-8 py-4 rounded-2xl font-display font-bold text-xl tracking-wider bg-ff-card border border-ff-border text-white hover:border-ff-gold/60 hover:text-ff-gold transition-all flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-users"></i> LIHAT KARAKTER
+                        </a>
+                    </div>
+
+                    <!-- Statistik Cepat -->
+                    <div class="grid grid-cols-3 gap-4 mt-12 pt-8 border-t border-ff-border/80 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div class="font-display font-extrabold text-3xl text-ff-gold">50</div>
+                            <div class="text-xs sm:text-sm text-gray-400 uppercase tracking-wider">Pemain / Match</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-extrabold text-3xl text-ff-orange">10 MNT</div>
+                            <div class="text-xs sm:text-sm text-gray-400 uppercase tracking-wider">Aksi Cepat</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-extrabold text-3xl text-white">50+</div>
+                            <div class="text-xs sm:text-sm text-gray-400 uppercase tracking-wider">Karakter Unik</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Kartu Hologram Esports -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md animate-float">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-ff-gold to-ff-orange rounded-3xl blur opacity-40"></div>
+                        <div class="relative bg-ff-card border border-ff-gold/40 rounded-3xl p-6 sm:p-8 shadow-2xl overflow-hidden">
+                            <div class="flex justify-between items-center mb-6">
+                                <span class="px-3 py-1 rounded-lg bg-ff-orange/20 text-ff-orange font-display font-bold text-sm tracking-wider">FFWS GLOBAL</span>
+                                <span class="text-xs text-gray-400 font-mono">ID: #FF-2026-PRO</span>
+                            </div>
+
+                            <!-- Ilustrasi SVG Taktis -->
+                            <div class="aspect-square rounded-2xl bg-gradient-to-b from-gray-900 to-ff-dark border border-ff-border flex flex-col items-center justify-center p-6 relative overflow-hidden mb-6">
+                                <div class="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-ff-gold via-transparent to-transparent"></div>
+                                <svg class="w-40 h-40 text-ff-gold drop-shadow-[0_0_20px_rgba(255,184,0,0.5)]" viewBox="0 0 100 100" fill="none">
+                                    <polygon points="50,5 93,28 93,72 50,95 7,72 7,28" stroke="currentColor" stroke-width="2.5" fill="rgba(255, 138, 0, 0.08)"/>
+                                    <polygon points="50,18 80,35 80,65 50,82 20,65 20,35" stroke="#FF5500" stroke-width="1.5" stroke-dasharray="4 4"/>
+                                    <path d="M50 28 L64 55 L50 48 L36 55 Z" fill="url(#flameGrad)"/>
+                                    <circle cx="50" cy="64" r="5" fill="#FFB800"/>
+                                    <defs>
+                                        <linearGradient id="flameGrad" x1="36" y1="28" x2="64" y2="55" gradientUnits="userSpaceOnUse">
+                                            <stop stop-color="#FFB800"/>
+                                            <stop offset="1" stop-color="#FF5500"/>
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                                <div class="mt-4 text-center z-10">
+                                    <h3 class="font-display font-extrabold text-2xl tracking-wider text-white">BERMUDA REMASTERED</h3>
+                                    <p class="text-xs text-ff-gold tracking-widest uppercase mt-1">ZONA AMAN MENYUSUT</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between text-sm">
+                                <div class="flex items-center gap-2 text-gray-300">
+                                    <i class="fa-solid fa-shield-halved text-ff-gold"></i>
+                                    <span>Rank: <strong class="text-white">Heroic Master</strong></span>
+                                </div>
+                                <span class="text-emerald-400 font-semibold flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Server Online
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         3. PROFIL KARAKTER POPULER + MODAL DETAIL
+    =========================================== -->
+    <section id="karakter" class="py-20 relative z-10 border-t border-ff-border/60 bg-ff-card/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-ff-orange font-display font-bold tracking-[0.2em] text-sm uppercase">SKUAD ELIT SURVIVOR</span>
+                <h2 class="font-display font-extrabold text-4xl sm:text-5xl text-white mt-2 mb-4">KARAKTER POPULER</h2>
+                <p class="text-gray-400">Pilih karakter dengan kemampuan khusus yang sesuai dengan gaya bermainmu, mulai dari rusher agresif hingga support tim.</p>
+            </div>
+
+            <!-- Grid Kartu Karakter (Di-render via JS agar bersih & konsisten) -->
+            <div id="characterGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Kartu karakter akan dimasukkan secara dinamis oleh JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         4. ARSENAL SENJATA & STATISTIK INTERAKTIF
+    =========================================== -->
+    <section id="senjata" class="py-20 relative z-10 border-t border-ff-border/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-ff-gold font-display font-bold tracking-[0.2em] text-sm uppercase">PERSENJATAAN MEMATIKAN</span>
+                    <h2 class="font-display font-extrabold text-4xl sm:text-5xl text-white mt-2">ARSENAL SENJATA</h2>
+                </div>
+                <p class="text-gray-400 max-w-md text-sm sm:text-base">
+                    Klik salah satu senjata di bawah untuk menganalisis statistik tempur secara detail dan rekomendasi jarak penggunaan.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Pemilih Senjata (Kiri) -->
+                <div class="lg:col-span-5 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-4" id="weaponSelector">
+                    <!-- Tombol Senjata Di-render oleh JS -->
+                </div>
+
+                <!-- Panel Statistik Detail Senjata (Kanan) -->
+                <div class="lg:col-span-7 bg-ff-card border border-ff-border rounded-3xl p-6 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-ff-gold/5 rounded-full blur-3xl pointer-events-none"></div>
+                    
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-ff-border">
+                            <div>
+                                <span id="weaponCategory" class="px-3 py-1 rounded-lg bg-ff-gold/15 text-ff-gold font-display font-bold text-xs tracking-widest uppercase">SMG // JARAK DEKAT</span>
+                                <h3 id="weaponName" class="font-display font-extrabold text-4xl sm:text-5xl text-white mt-2">MP40</h3>
+                            </div>
+                            <div class="w-16 h-16 rounded-2xl bg-ff-dark border border-ff-border flex items-center justify-center text-ff-orange text-2xl">
+                                <i id="weaponIcon" class="fa-solid fa-bolt"></i>
+                            </div>
+                        </div>
+
+                        <p id="weaponDesc" class="text-gray-300 mt-6 leading-relaxed">
+                            Submachine gun dengan kecepatan tembak tertinggi di kelasnya. Sangat mematikan dalam pertempuran jarak dekat untuk melumpuhkan musuh dalam hitungan detik.
+                        </p>
+
+                        <!-- Progress Bar Statistik -->
+                        <div class="space-y-6 mt-8">
+                            <!-- Damage -->
+                            <div>
+                                <div class="flex justify-between font-display font-bold text-lg mb-2">
+                                    <span class="text-gray-300 flex items-center gap-2"><i class="fa-solid fa-skull text-ff-orange"></i> DAMAGE</span>
+                                    <span id="statDamageVal" class="text-ff-gold">48 / 100</span>
+                                </div>
+                                <div class="w-full h-3.5 bg-ff-dark rounded-full overflow-hidden p-0.5 border border-ff-border">
+                                    <div id="statDamageBar" class="h-full rounded-full bg-gradient-to-r from-ff-orange to-ff-gold transition-all duration-500" style="width: 48%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Fire Rate -->
+                            <div>
+                                <div class="flex justify-between font-display font-bold text-lg mb-2">
+                                    <span class="text-gray-300 flex items-center gap-2"><i class="fa-solid fa-gauge-high text-ff-orange"></i> FIRE RATE</span>
+                                    <span id="statFireRateVal" class="text-ff-gold">83 / 100</span>
+                                </div>
+                                <div class="w-full h-3.5 bg-ff-dark rounded-full overflow-hidden p-0.5 border border-ff-border">
+                                    <div id="statFireRateBar" class="h-full rounded-full bg-gradient-to-r from-ff-orange to-ff-gold transition-all duration-500" style="width: 83%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Range -->
+                            <div>
+                                <div class="flex justify-between font-display font-bold text-lg mb-2">
+                                    <span class="text-gray-300 flex items-center gap-2"><i class="fa-solid fa-crosshairs text-ff-orange"></i> RANGE</span>
+                                    <span id="statRangeVal" class="text-ff-gold">27 / 100</span>
+                                </div>
+                                <div class="w-full h-3.5 bg-ff-dark rounded-full overflow-hidden p-0.5 border border-ff-border">
+                                    <div id="statRangeBar" class="h-full rounded-full bg-gradient-to-r from-ff-orange to-ff-gold transition-all duration-500" style="width: 27%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-ff-border flex flex-wrap items-center justify-between gap-4 text-sm text-gray-400">
+                        <div>Amunisi: <strong id="weaponAmmo" class="text-white">SMG Ammo (20 Peluru)</strong></div>
+                        <div>Attachment: <strong id="weaponAttach" class="text-ff-gold">Magazine, Stock</strong></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         MODE GAME SECTION (Sesuai Menu Navbar)
+    =========================================== -->
+    <section id="mode-game" class="py-20 relative z-10 border-t border-ff-border/60 bg-ff-card/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-ff-orange font-display font-bold tracking-[0.2em] text-sm uppercase">PILIH ARENA BERTARUNG</span>
+                <h2 class="font-display font-extrabold text-4xl sm:text-5xl text-white mt-2">MODE GAME UTAMA</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Mode 1 -->
+                <div class="bg-ff-card border border-ff-border hover:border-ff-gold/60 rounded-3xl p-7 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-ff-gold/10 text-ff-gold flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-parachute-box"></i>
+                    </div>
+                    <h3 class="font-display font-extrabold text-2xl text-white mb-2">BATTLE ROYALE (RANKED)</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        50 pemain mendarat di Bermuda, Purgatory, atau Kalahari. Kumpulkan loot, hindari zona radiasi, dan jadilah tim terakhir yang bertahan.
+                    </p>
+                    <span class="inline-block text-xs font-display font-bold tracking-wider text-ff-gold uppercase">Solo / Duo / Squad</span>
+                </div>
+
+                <!-- Mode 2 -->
+                <div class="bg-ff-card border border-ff-border hover:border-ff-orange/60 rounded-3xl p-7 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-ff-orange/10 text-ff-orange flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-khanda"></i>
+                    </div>
+                    <h3 class="font-display font-extrabold text-2xl text-white mb-2">CLASH SQUAD (4V4)</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        Pertempuran cepat 4 lawan 4 dalam 7 ronde intens. Kelola ekonomi koin setiap ronde untuk membeli senjata dan Gloo Wall terbaik.
+                    </p>
+                    <span class="inline-block text-xs font-display font-bold tracking-wider text-ff-orange uppercase">4v4 Tactical Arena</span>
+                </div>
+
+                <!-- Mode 3 -->
+                <div class="bg-ff-card border border-ff-border hover:border-ff-gold/60 rounded-3xl p-7 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-ff-gold/10 text-ff-gold flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-skull-crossbones"></i>
+                    </div>
+                    <h3 class="font-display font-extrabold text-2xl text-white mb-2">LONE WOLF (1V1 / 2V2)</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        Uji keterampilan mekanik murni di Iron Cage! Pilih senjata bergantian dengan lawan dan buktikan siapa raja duel sesungguhnya.
+                    </p>
+                    <span class="inline-block text-xs font-display font-bold tracking-wider text-ff-gold uppercase">Duel Mekanik Cepat</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         5. SIMULASI TOP UP DIAMOND INTERAKTIF
+    =========================================== -->
+    <section id="topup" class="py-20 relative z-10 border-t border-ff-border/60">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-ff-gold font-display font-bold tracking-[0.2em] text-sm uppercase">PUSAT TOP UP RESMI</span>
+                <h2 class="font-display font-extrabold text-4xl sm:text-5xl text-white mt-2 mb-3">TOP UP DIAMOND</h2>
+                <p class="text-gray-400">Simulasi pengisian Diamond instan. Masukkan Player ID, pilih nominal Diamond, dan pilih metode pembayaran favoritmu.</p>
+            </div>
+
+            <div class="bg-ff-card border border-ff-border rounded-3xl p-6 sm:p-10 shadow-2xl">
+                <form id="topupForm" class="space-y-8">
+                    <!-- Langkah 1: Masukkan Player ID -->
+                    <div>
+                        <label for="playerIdInput" class="flex items-center gap-3 font-display font-bold text-xl text-white mb-3">
+                            <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-ff-gold to-ff-orange text-ff-dark flex items-center justify-center text-base font-extrabold">1</span>
+                            MASUKKAN PLAYER ID
+                        </label>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <input type="text" id="playerIdInput" placeholder="Contoh: 1234567890" maxlength="12"
+                                class="w-full px-5 py-4 rounded-2xl bg-ff-dark border border-ff-border text-white placeholder-gray-500 focus:outline-none focus:border-ff-gold font-mono text-lg">
+                            <button type="button" id="checkIdBtn" class="px-6 py-4 rounded-2xl bg-ff-dark border border-ff-gold/50 text-ff-gold font-display font-bold tracking-wider hover:bg-ff-gold hover:text-ff-dark transition-all whitespace-nowrap">
+                                CEK NICKNAME
+                            </button>
+                        </div>
+                        <p id="nicknameResult" class="text-sm mt-2 text-gray-400 hidden"></p>
+                    </div>
+
+                    <!-- Langkah 2: Pilih Nominal Diamond -->
+                    <div>
+                        <div class="flex items-center gap-3 font-display font-bold text-xl text-white mb-4">
+                            <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-ff-gold to-ff-orange text-ff-dark flex items-center justify-center text-base font-extrabold">2</span>
+                            PILIH NOMINAL DIAMOND
+                        </div>
+                        <div id="diamondGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                            <!-- Kartu Paket Diamond Di-render oleh JS -->
+                        </div>
+                    </div>
+
+                    <!-- Langkah 3: Pilih Metode Pembayaran -->
+                    <div>
+                        <div class="flex items-center gap-3 font-display font-bold text-xl text-white mb-4">
+                            <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-ff-gold to-ff-orange text-ff-dark flex items-center justify-center text-base font-extrabold">3</span>
+                            METODE PEMBAYARAN
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="paymentGrid">
+                            <button type="button" data-method="QRIS Instan" class="pay-btn active-pay p-4 rounded-2xl bg-ff-dark border-2 border-ff-gold text-left transition-all">
+                                <div class="font-display font-bold text-lg text-white">QRIS</div>
+                                <div class="text-xs text-gray-400">Semua E-Wallet</div>
+                            </button>
+                            <button type="button" data-method="GoPay" class="pay-btn p-4 rounded-2xl bg-ff-dark border border-ff-border hover:border-ff-gold/50 text-left transition-all">
+                                <div class="font-display font-bold text-lg text-white">GoPay</div>
+                                <div class="text-xs text-gray-400">Otomatis</div>
+                            </button>
+                            <button type="button" data-method="DANA" class="pay-btn p-4 rounded-2xl bg-ff-dark border border-ff-border hover:border-ff-gold/50 text-left transition-all">
+                                <div class="font-display font-bold text-lg text-white">DANA</div>
+                                <div class="text-xs text-gray-400">Bebas Admin</div>
+                            </button>
+                            <button type="button" data-method="Pulsa Telkomsel / XL" class="pay-btn p-4 rounded-2xl bg-ff-dark border border-ff-border hover:border-ff-gold/50 text-left transition-all">
+                                <div class="font-display font-bold text-lg text-white">Pulsa</div>
+                                <div class="text-xs text-gray-400">Semua Operator</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Ringkasan & Tombol Beli -->
+                    <div class="pt-6 border-t border-ff-border flex flex-col sm:flex-row items-center justify-between gap-6">
+                        <div class="text-center sm:text-left">
+                            <div class="text-sm text-gray-400">Total Pembayaran (<span id="summaryDiamond" class="text-ff-gold font-semibold">140 Diamonds</span>)</div>
+                            <div id="summaryPrice" class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-1">Rp 20.000</div>
+                        </div>
+                        <button type="submit" class="w-full sm:w-auto px-10 py-4 rounded-2xl font-display font-extrabold text-xl tracking-wider bg-gradient-to-r from-ff-gold to-ff-orange text-ff-dark shadow-xl shadow-ff-orange/25 hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-cart-shopping"></i> BELI SEKARANG
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         6. FOOTER BERTEMA ESPORTS
+    =========================================== -->
+    <footer class="bg-[#06070A] border-t border-ff-border pt-16 pb-10 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-ff-border">
+                <div class="md:col-span-5">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-ff-gold to-ff-orange flex items-center justify-center">
+                            <i class="fa-solid fa-fire-flame-curved text-ff-dark text-lg"></i>
+                        </div>
+                        <span class="font-display font-extrabold text-2xl tracking-wider text-white">FREE <span class="text-ff-gold">FIRE</span> ESPORTS</span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed max-w-md mb-6">
+                        Portal informasi taktis, statistik arsenal, profil karakter, dan simulasi top-up bagi para Survivor di Indonesia. Siapkan strategimu dan raih BOOYAH!
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <a href="#beranda" aria-label="YouTube" class="w-10 h-10 rounded-xl bg-ff-card border border-ff-border flex items-center justify-center text-gray-400 hover:text-ff-gold hover:border-ff-gold transition-colors">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                        <a href="#beranda" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-ff-card border border-ff-border flex items-center justify-center text-gray-400 hover:text-ff-gold hover:border-ff-gold transition-colors">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#beranda" aria-label="TikTok" class="w-10 h-10 rounded-xl bg-ff-card border border-ff-border flex items-center justify-center text-gray-400 hover:text-ff-gold hover:border-ff-gold transition-colors">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </a>
+                        <a href="#beranda" aria-label="Discord" class="w-10 h-10 rounded-xl bg-ff-card border border-ff-border flex items-center justify-center text-gray-400 hover:text-ff-gold hover:border-ff-gold transition-colors">
+                            <i class="fa-brands fa-discord"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="md:col-span-3">
+                    <h4 class="font-display font-bold text-lg text-white tracking-wider uppercase mb-4">NAVIGASI CEPAT</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li><a href="#beranda" class="hover:text-ff-gold transition-colors">Beranda Utama</a></li>
+                        <li><a href="#karakter" class="hover:text-ff-gold transition-colors">Daftar Karakter</a></li>
+                        <li><a href="#senjata" class="hover:text-ff-gold transition-colors">Statistik Senjata</a></li>
+                        <li><a href="#mode-game" class="hover:text-ff-gold transition-colors">Mode Pertempuran</a></li>
+                        <li><a href="#topup" class="hover:text-ff-gold transition-colors">Top Up Diamond</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-4">
+                    <h4 class="font-display font-bold text-lg text-white tracking-wider uppercase mb-4">TURNAMEN ESPORTS</h4>
+                    <div class="bg-ff-card border border-ff-border rounded-2xl p-4">
+                        <div class="flex items-center justify-between text-xs text-ff-gold font-display font-bold tracking-wider mb-1">
+                            <span>FFWS INDONESIA SERIES</span>
+                            <span>LIVE QUALIFIER</span>
+                        </div>
+                        <p class="text-sm text-gray-300 font-medium">Dukung tim esports Indonesia menuju panggung kejuaraan dunia!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+                <p>&copy; 2026 Free Fire Fan & Esports Hub Indonesia. Dibuat untuk keperluan simulasi & hiburan.</p>
+                <p>Rating Usia: 12+ // Kekerasan Fantasi</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         MODAL INTERAKTIF (Detail Karakter & Notifikasi)
+    =========================================== -->
+    <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-ff-card border border-ff-gold/50 rounded-3xl max-w-lg w-full p-6 sm:p-8 relative shadow-2xl transform transition-all">
+            <button id="closeModalBtn" class="absolute top-5 right-5 w-10 h-10 rounded-xl bg-ff-dark border border-ff-border text-gray-400 hover:text-white flex items-center justify-center">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div id="modalContent">
+                <!-- Konten modal diisi dinamis oleh JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         JAVASCRIPT INTERAKTIF
+    =========================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. DATA KARAKTER POPULER
+            const characters = [
+                {
+                    id: 'alok',
+                    name: 'DJ ALOK',
+                    role: 'Support / Healer',
+                    skillName: 'Drop the Beat',
+                    skillType: 'Aktif',
+                    shortDesc: 'Menciptakan aura musik 5m yang meningkatkan kecepatan gerak dan memulihkan HP rekan satu tim.',
+                    fullLore: 'Alok menggunakan kekuatan musiknya untuk menyatukan orang-orang dan menyembuhkan luka di medan pertempuran. Sangat krusial untuk pertempuran tim jarak dekat maupun rotasi zona.',
+                    stats: { cooldown: '45 Detik', duration: '10 Detik', effect: '+15% Movement Speed & 5 HP/detik' },
+                    icon: 'fa-headphones-simple',
+                    accent: 'from-amber-400 to-orange-600'
+                },
+                {
+                    id: 'kelly',
+                    name: 'KELLY',
+                    role: 'Flanker / Rusher',
+                    skillName: 'Dash (Deadly Velocity)',
+                    skillType: 'Pasif',
+                    shortDesc: 'Meningkatkan kecepatan lari secara permanen dan memberikan damage ekstra pada tembakan pertama.',
+                    fullLore: 'Atlet lari cepat berbakat di sekolah menengah yang mampu menembus pertahanan musuh dalam sekejap. Mode Awakening-nya memberikan damage kritikal setelah berlari selama beberapa detik.',
+                    stats: { cooldown: 'Pasif', duration: 'Permanen', effect: '+6% Kecepatan Lari & 106% Damage Awal' },
+                    icon: 'fa-bolt',
+                    accent: 'from-yellow-400 to-amber-600'
+                },
+                {
+                    id: 'chrono',
+                    name: 'CHRONO',
+                    role: 'Defender / Tactical',
+                    skillName: 'Time Turner',
+                    skillType: 'Aktif',
+                    shortDesc: 'Menciptakan medan pelindung kubah energi yang menahan hingga 800 damage dari luar.',
+                    fullLore: 'Pemburu bayaran dari dimensi lain dengan teknologi pelindung energi canggih. Medan gaya miliknya memberi waktu krusial untuk melakukan revive atau membalikkan keadaan saat terkepung.',
+                    stats: { cooldown: '75 Detik', duration: '6 Detik', effect: 'Blokir 800 Damage dari Musuh' },
+                    icon: 'fa-shield-halved',
+                    accent: 'from-cyan-400 to-blue-600'
+                },
+                {
+                    id: 'hayato',
+                    name: 'HAYATO',
+                    role: 'Samurai / Rusher',
+                    skillName: 'Bushido',
+                    skillType: 'Pasif',
+                    shortDesc: 'Semakin rendah HP maksimum yang tersisa, semakin tinggi penetrasi armor terhadap musuh.',
+                    fullLore: 'Pewaris keluarga samurai legendaris yang memikul kutukan dan tanggung jawab besar. Saat terdesak dengan HP tipis, tebasan dan tembakannya mampu menembus vest level tertinggi sekalipun.',
+                    stats: { cooldown: 'Pasif', duration: 'Berdasarkan HP', effect: '+10% Penetrasi Armor tiap 10% HP hilang' },
+                    icon: 'fa-khanda',
+                    accent: 'from-red-500 to-orange-600'
+                }
+            ];
+
+            // Render Kartu Karakter
+            const characterGrid = document.getElementById('characterGrid');
+            characters.forEach(char => {
+                const card = document.createElement('div');
+                card.className = 'bg-ff-card border border-ff-border hover:border-ff-gold/70 rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 group';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="px-3 py-1 rounded-lg bg-ff-dark border border-ff-border text-xs font-display font-bold tracking-wider text-ff-gold uppercase">${char.skillType}</span>
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${char.accent} flex items-center justify-center text-ff-dark text-xl shadow-lg">
+                                <i class="fa-solid ${char.icon}"></i>
+                            </div>
+                        </div>
+                        <div class="text-xs text-gray-400 font-semibold uppercase tracking-wider">${char.role}</div>
+                        <h3 class="font-display font-extrabold text-3xl text-white mt-0.5 mb-3 group-hover:text-ff-gold transition-colors">${char.name}</h3>
+                        
+                        <div class="p-3 rounded-xl bg-ff-dark/90 border border-ff-border mb-4">
+                            <div class="text-[11px] text-gray-400 uppercase tracking-wider">Skill Khusus</div>
+                            <div class="font-display font-bold text-lg text-ff-orange">${char.skillName}</div>
+                        </div>
+                        
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">${char.shortDesc}</p>
+                    </div>
+                    <button data-char="${char.id}" class="detail-char-btn w-full py-3 px-4 rounded-xl bg-ff-dark border border-ff-gold/40 text-ff-gold font-display font-bold tracking-wider hover:bg-gradient-to-r hover:from-ff-gold hover:to-ff-orange hover:text-ff-dark transition-all flex items-center justify-center gap-2">
+                        <span>DETAIL KARAKTER</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                `;
+                characterGrid.appendChild(card);
+            });
+
+            // 2. DATA ARSENAL SENJATA
+            const weapons = [
+                {
+                    id: 'mp40',
+                    name: 'MP40',
+                    category: 'SMG // JARAK DEKAT',
+                    icon: 'fa-bolt',
+                    desc: 'Submachine gun dengan kecepatan tembak tertinggi di kelasnya. Sangat mematikan dalam pertempuran jarak dekat untuk melumpuhkan musuh dalam hitungan detik.',
+                    damage: 48,
+                    fireRate: 83,
+                    range: 27,
+                    ammo: 'SMG Ammo (20 Peluru)',
+                    attach: 'Magazine, Stock'
+                },
+                {
+                    id: 'm1887',
+                    name: 'M1887',
+                    category: 'SHOTGUN // ONE-SHOT KILL',
+                    icon: 'fa-burst',
+                    desc: 'Shotgun laras ganda berkaliber besar dengan daya hancur ekstrem dan penetrasi armor tinggi. Favorit para rusher untuk menjatuhkan lawan dalam dua tembakan.',
+                    damage: 100,
+                    fireRate: 40,
+                    range: 21,
+                    ammo: 'SG Ammo (2 Peluru)',
+                    attach: 'Tidak Ada (Polos)'
+                },
+                {
+                    id: 'awm',
+                    name: 'AWM',
+                    category: 'SNIPER // JARAK JAUH',
+                    icon: 'fa-crosshairs',
+                    desc: 'Senapan runduk legendaris eksklusif dari Airdrop. Memiliki akurasi sempurna dan damage mematikan yang mampu menembus helm level 3 dengan satu headshot.',
+                    damage: 90,
+                    fireRate: 27,
+                    range: 91,
+                    ammo: 'Sniper Ammo (5 Peluru)',
+                    attach: 'Silencer, Muzzle, Magazine, Stock'
+                },
+                {
+                    id: 'scar',
+                    name: 'SCAR',
+                    category: 'ASSAULT RIFLE // SEIMBANG',
+                    icon: 'fa-shield-virus',
+                    desc: 'Senapan serbu modern yang sangat stabil dan mudah dikendalikan. Efektif untuk pertempuran jarak menengah hingga jauh dengan recoil yang minim.',
+                    damage: 53,
+                    fireRate: 61,
+                    range: 60,
+                    ammo: 'AR Ammo (30 Peluru)',
+                    attach: 'Silencer, Muzzle, Foregrip, Magazine, Scope'
+                }
+            ];
+
+            const weaponSelector = document.getElementById('weaponSelector');
+            
+            function selectWeapon(weaponId) {
+                const w = weapons.find(item => item.id === weaponId);
+                if (!w) return;
+
+                // Update tampilan aktif tombol senjata
+                document.querySelectorAll('.weapon-btn').forEach(btn => {
+                    if (btn.dataset.weapon === weaponId) {
+                        btn.className = 'weapon-btn p-5 rounded-2xl bg-gradient-to-br from-ff-gold/20 to-ff-orange/10 border-2 border-ff-gold text-left transition-all shadow-lg shadow-ff-gold/10';
+                    } else {
+                        btn.className = 'weapon-btn p-5 rounded-2xl bg-ff-card border border-ff-border hover:border-ff-gold/50 text-left transition-all';
+                    }
+                });
+
+                // Update Panel Detail
+                document.getElementById('weaponCategory').textContent = w.category;
+                document.getElementById('weaponName').textContent = w.name;
+                document.getElementById('weaponIcon').className = `fa-solid ${w.icon}`;
+                document.getElementById('weaponDesc').textContent = w.desc;
+
+                document.getElementById('statDamageVal').textContent = `${w.damage} / 100`;
+                document.getElementById('statDamageBar').style.width = `${w.damage}%`;
+
+                document.getElementById('statFireRateVal').textContent = `${w.fireRate} / 100`;
+                document.getElementById('statFireRateBar').style.width = `${w.fireRate}%`;
+
+                document.getElementById('statRangeVal').textContent = `${w.range} / 100`;
+                document.getElementById('statRangeBar').style.width = `${w.range}%`;
+
+                document.getElementById('weaponAmmo').textContent = w.ammo;
+                document.getElementById('weaponAttach').textContent = w.attach;
+            }
+
+            // Render Tombol Pilihan Senjata
+            weapons.forEach(w => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.weapon = w.id;
+                btn.className = 'weapon-btn p-5 rounded-2xl bg-ff-card border border-ff-border hover:border-ff-gold/50 text-left transition-all';
+                btn.innerHTML = `
+                    <div class="w-10 h-10 rounded-xl bg-ff-dark border border-ff-border flex items-center justify-center text-ff-gold mb-3">
+                        <i class="fa-solid ${w.icon}"></i>
+                    </div>
+                    <div class="font-display font-extrabold text-2xl text-white">${w.name}</div>
+                    <div class="text-xs text-gray-400 mt-1 truncate">${w.category.split('//')[0]}</div>
+                `;
+                btn.addEventListener('click', () => selectWeapon(w.id));
+                weaponSelector.appendChild(btn);
+            });
+            selectWeapon('mp40'); // Default aktif
+
+            // 3. KALKULATOR / SIMULASI TOP UP DIAMOND
+            const diamondPackages = [
+                { diamonds: 50, bonus: 0, price: 8000 },
+                { diamonds: 140, bonus: 14, price: 20000 },
+                { diamonds: 355, bonus: 35, price: 50000 },
+                { diamonds: 720, bonus: 72, price: 100000 },
+                { diamonds: 1450, bonus: 150, price: 200000 },
+                { diamonds: 3640, bonus: 360, price: 500000 }
+            ];
+
+            let selectedPackage = diamondPackages[1]; // Default 140 Diamonds
+            let selectedPayment = 'QRIS Instan';
+            const diamondGrid = document.getElementById('diamondGrid');
+
+            function formatRupiah(num) {
+                return 'Rp ' + num.toLocaleString('id-ID');
+            }
+
+            function renderDiamondPackages() {
+                diamondGrid.innerHTML = '';
+                diamondPackages.forEach((pkg, idx) => {
+                    const isSelected = pkg.diamonds === selectedPackage.diamonds;
+                    const card = document.createElement('button');
+                    card.type = 'button';
+                    card.className = isSelected
+                        ? 'p-4 rounded-2xl bg-gradient-to-br from-ff-gold/20 to-ff-orange/15 border-2 border-ff-gold text-left transition-all relative'
+                        : 'p-4 rounded-2xl bg-ff-dark border border-ff-border hover:border-ff-gold/50 text-left transition-all relative';
+                    
+                    card.innerHTML = `
+                        ${pkg.bonus > 0 ? `<span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-ff-orange text-[10px] font-display font-bold text-white">+${pkg.bonus} BONUS</span>` : ''}
+                        <div class="flex items-center gap-2 text-ff-gold font-display font-extrabold text-xl sm:text-2xl mt-1">
+                            <i class="fa-solid fa-gem text-base"></i>
+                            <span>${pkg.diamonds}</span>
+                        </div>
+                        <div class="text-xs text-gray-400 mb-2">Diamonds</div>
+                        <div class="font-semibold text-sm text-white">${formatRupiah(pkg.price)}</div>
+                    `;
+                    card.addEventListener('click', () => {
+                        selectedPackage = pkg;
+                        renderDiamondPackages();
+                        updateTopupSummary();
+                    });
+                    diamondGrid.appendChild(card);
+                });
+            }
+
+            function updateTopupSummary() {
+                const totalDm = selectedPackage.diamonds + selectedPackage.bonus;
+                document.getElementById('summaryDiamond').textContent = `${totalDm} Diamonds`;
+                document.getElementById('summaryPrice').textContent = formatRupiah(selectedPackage.price);
+            }
+
+            renderDiamondPackages();
+            updateTopupSummary();
+
+            // Pilihan Metode Pembayaran
+            document.querySelectorAll('.pay-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    selectedPayment = btn.dataset.method;
+                    document.querySelectorAll('.pay-btn').forEach(b => {
+                        b.className = 'pay-btn p-4 rounded-2xl bg-ff-dark border border-ff-border hover:border-ff-gold/50 text-left transition-all';
+                    });
+                    btn.className = 'pay-btn p-4 rounded-2xl bg-ff-dark border-2 border-ff-gold text-left transition-all';
+                });
+            });
+
+            // Cek Nickname Simulasi
+            document.getElementById('checkIdBtn').addEventListener('click', () => {
+                const idVal = document.getElementById('playerIdInput').value.trim();
+                const resEl = document.getElementById('nicknameResult');
+                resEl.classList.remove('hidden');
+                if (!idVal || idVal.length < 5) {
+                    resEl.innerHTML = `<span class="text-red-400"><i class="fa-solid fa-circle-exclamation mr-1"></i> Masukkan minimal 5 digit angka Player ID!</span>`;
+                } else {
+                    resEl.innerHTML = `<span class="text-emerald-400"><i class="fa-solid fa-circle-check mr-1"></i> Akun Ditemukan: <strong>IDN•SURVIVOR_${idVal.slice(-4)}</strong> (Server Indonesia)</span>`;
+                }
+            });
+
+            // 4. SISTEM MODAL KUSTOM (Pengganti alert)
+            const modal = document.getElementById('customModal');
+            const modalContent = document.getElementById('modalContent');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+
+            function openModal(htmlContent) {
+                modalContent.innerHTML = htmlContent;
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+
+            function closeModal() {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+
+            closeModalBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+
+            // Event Klik Detail Karakter
+            document.querySelectorAll('.detail-char-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const char = characters.find(c => c.id === btn.dataset.char);
+                    if (!char) return;
+                    openModal(`
+                        <div class="flex items-center gap-4 mb-5">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br ${char.accent} flex items-center justify-center text-ff-dark text-3xl shadow-lg">
+                                <i class="fa-solid ${char.icon}"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-display font-bold tracking-widest text-ff-gold uppercase">${char.role}</span>
+                                <h3 class="font-display font-extrabold text-3xl text-white">${char.name}</h3>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-ff-dark border border-ff-border mb-4">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="font-display font-bold text-lg text-ff-orange">${char.skillName}</span>
+                                <span class="px-2.5 py-0.5 rounded-md bg-ff-gold/15 text-ff-gold text-xs font-bold">${char.skillType}</span>
+                            </div>
+                            <p class="text-sm text-gray-300 leading-relaxed">${char.fullLore}</p>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 text-center mb-6">
+                            <div class="p-3 rounded-xl bg-ff-dark border border-ff-border">
+                                <div class="text-[11px] text-gray-400">COOLDOWN</div>
+                                <div class="font-display font-bold text-white text-sm mt-0.5">${char.stats.cooldown}</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-ff-dark border border-ff-border">
+                                <div class="text-[11px] text-gray-400">DURASI</div>
+                                <div class="font-display font-bold text-white text-sm mt-0.5">${char.stats.duration}</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-ff-dark border border-ff-border">
+                                <div class="text-[11px] text-gray-400">EFEK MAX</div>
+                                <div class="font-display font-bold text-ff-gold text-xs mt-0.5">${char.stats.effect}</div>
+                            </div>
+                        </div>
+                        <button onclick="document.getElementById('closeModalBtn').click()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-ff-gold to-ff-orange text-ff-dark font-display font-extrabold tracking-wider">
+                            SIAP BERTEMPUR DENGAN ${char.name}
+                        </button>
+                    `);
+                });
+            });
+
+            // Event Submit Form Top Up
+            document.getElementById('topupForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const playerId = document.getElementById('playerIdInput').value.trim();
+                if (!playerId) {
+                    openModal(`
+                        <div class="text-center py-4">
+                            <div class="w-16 h-16 rounded-full bg-red-500/15 text-red-400 flex items-center justify-center text-3xl mx-auto mb-4">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                            </div>
+                            <h3 class="font-display font-extrabold text-2xl text-white mb-2">PLAYER ID KOSONG</h3>
+                            <p class="text-gray-400 text-sm mb-6">Silakan masukkan Player ID akun Free Fire kamu terlebih dahulu sebelum melanjutkan pembayaran.</p>
+                            <button onclick="document.getElementById('closeModalBtn').click()" class="px-8 py-3 rounded-xl bg-ff-gold text-ff-dark font-display font-bold">MENGERTI</button>
+                        </div>
+                    `);
+                    return;
+                }
+
+                const totalDm = selectedPackage.diamonds + selectedPackage.bonus;
+                openModal(`
+                    <div class="text-center py-2">
+                        <div class="w-16 h-16 rounded-full bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-3xl mx-auto mb-4">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <span class="text-xs font-display font-bold tracking-widest text-ff-gold uppercase">SIMULASI TRANSAKSI BERHASIL</span>
+                        <h3 class="font-display font-extrabold text-3xl text-white mt-1 mb-4">BOOYAH! TOP UP DIPROSES</h3>
+                        <div class="bg-ff-dark border border-ff-border rounded-2xl p-4 text-left space-y-2.5 text-sm mb-6">
+                            <div class="flex justify-between"><span class="text-gray-400">Player ID:</span><strong class="text-white font-mono">${playerId}</strong></div>
+                            <div class="flex justify-between"><span class="text-gray-400">Item:</span><strong class="text-ff-gold">${totalDm} Diamonds</strong></div>
+                            <div class="flex justify-between"><span class="text-gray-400">Metode Bayar:</span><strong class="text-white">${selectedPayment}</strong></div>
+                            <div class="flex justify-between pt-2 border-t border-ff-border"><span class="text-gray-400">Total Bayar:</span><strong class="text-ff-orange text-base">${formatRupiah(selectedPackage.price)}</strong></div>
+                        </div>
+                        <button onclick="document.getElementById('closeModalBtn').click()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-ff-gold to-ff-orange text-ff-dark font-display font-extrabold tracking-wider">
+                            SELESAI
+                        </button>
+                    </div>
+                `);
+            });
+
+            // Event Tombol CTA Main Sekarang
+            document.getElementById('playNowBtn').addEventListener('click', () => {
+                openModal(`
+                    <div class="text-center py-2">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-ff-gold to-ff-orange text-ff-dark flex items-center justify-center text-3xl mx-auto mb-4 shadow-lg">
+                            <i class="fa-solid fa-gamepad"></i>
+                        </div>
+                        <h3 class="font-display font-extrabold text-3xl text-white mb-2">SIAP TERJUN KE BERMUDA?</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Unduh Garena Free Fire sekarang di perangkat Android atau iOS kamu dan klaim hadiah login harian eksklusif!
+                        </p>
+                        <div class="grid grid-cols-2 gap-3 mb-4">
+                            <a href="#topup" onclick="document.getElementById('closeModalBtn').click()" class="py-3.5 px-4 rounded-xl bg-ff-dark border border-ff-gold/50 text-ff-gold font-display font-bold hover:bg-ff-gold hover:text-ff-dark transition-all">
+                                <i class="fa-brands fa-google-play mr-1.5"></i> GOOGLE PLAY
+                            </a>
+                            <a href="#topup" onclick="document.getElementById('closeModalBtn').click()" class="py-3.5 px-4 rounded-xl bg-ff-dark border border-ff-gold/50 text-ff-gold font-display font-bold hover:bg-ff-gold hover:text-ff-dark transition-all">
+                                <i class="fa-brands fa-apple mr-1.5"></i> APP STORE
+                            </a>
+                        </div>
+                    </div>
+                `);
+            });
+
+            // 5. MENU MOBILE TOGGLE
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+        });
+    </script>
+</body>
+</html>
